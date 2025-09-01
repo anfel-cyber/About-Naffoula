@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>موقع شخصي — اسمك هنا</title>
+  <meta name="description" content="موقع شخصي بسيط وأنيق — عدّل الاسم والمعلومات بسهولة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14;--card:#121821;--muted:#8aa0b2;--text:#e9f0f6;--brand:#35caa3;--brand-2:#6ea8fe;--ring:#2a3646;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{font-family:"Cairo", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji"; background:linear-gradient(180deg,var(--bg),#0e141b 60%,#101722); color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(10px);background:rgba(11,15,20,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:20}
+    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .brand-logo{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 210deg, var(--brand), var(--brand-2));box-shadow:var(--shadow)}
+    .nav-links{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{padding:10px 14px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(255,255,255,.04)}
+    .chip:hover{border-color:rgba(255,255,255,.2)}
+    .controls{display:flex;gap:8px}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer;color:var(--text)}
+    .btn:hover{background:rgba(255,255,255,.08)}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:none;color:#051016;font-weight:800}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding-block:40px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:var(--shadow)}
+.hero .left{padding:28px}
+.kicker{font-size:14px;color:var(--muted);letter-spacing:.6px}
+h1{font-size:42px;margin:8px 0 10px;line-height:1.15}
+.subtitle{color:#cfe0ee;font-size:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:12px;padding:6px 10px;border-radius:999px;background:#0f1520;border:1px solid var(--ring)}
+
+.avatar{padding:18px;display:grid;place-items:center}
+.avatar .frame{width:260px;aspect-ratio:1/1;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:radial-gradient(80% 80% at 50% 20%, rgba(53,202,163,.3), transparent 60%), linear-gradient(180deg,#0f1622,#0c121b)}
+.avatar .frame-inner{width:100%;height:100%;display:grid;place-items:center;color:#9db7ca}
+
+section{scroll-margin-top:100px}
+.section{padding-block:22px}
+.section h2{margin:8px 0 14px;font-size:28px}
+
+.grid{display:grid;gap:16px}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.grid.cols-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr}.grid.cols-2{grid-template-columns:1fr}}
+
+.card.pad{padding:18px}
+.muted{color:var(--muted)}
+.list{display:grid;gap:10px}
+.list li{list-style:none;padding:10px 12px;border:1px dashed rgba(255,255,255,.12);border-radius:14px}
+
+footer{margin-top:32px;padding:30px 24px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);text-align:center}
+
+/* Light mode */
+.light{--bg:#f6f8fb;--card:#ffffff;--muted:#5d6b7a;--text:#0d1b2a;--ring:#e7ecf2;--shadow:0 10px 24px rgba(9,20,40,.06)}
+.light .btn{border-color:#e6ebf1;background:#fff}
+.light .chip{background:#fff}
+.light .badge{background:#fff;border-color:#e7ecf2}
+.light .avatar .frame{border-color:#e7ecf2}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="brand-logo" aria-hidden></span>
+        <span id="brand-text">موقعي الشخصي</span>
+      </a>
+      <nav class="nav-links">
+        <a class="chip" href="#about">من أنا</a>
+        <a class="chip" href="#skills">مهارات</a>
+        <a class="chip" href="#projects">الأعمال</a>
+        <a class="chip" href="#contact">تواصل</a>
+      </nav>
+      <div class="controls">
+        <button class="btn" id="langToggle" title="تبديل اللغة">AR/EN</button>
+        <button class="btn" id="modeToggle" title="الوضع الداكن/الفاتح">🌓</button>
+      </div>
+    </div>
+  </header>  <main id="home" class="container">
+    <div class="hero">
+      <div class="left card">
+        <div class="kicker">مرحبًا! أنا</div>
+        <h1 id="site-name">انفال</h1>
+        <div class="subtitle" id="site-role">طالب/ـة ومهتم/ة بالتكنولوجيا</div>
+        <div class="badges" id="badges">
+          <span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+          <span class="badge">JavaScript</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" id="cvLink" target="_blank" rel="noopener">تحميل السيرة الذاتية</a>
+          <a class="btn" id="whatsappLink" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn" id="emailLink">إيميل</a>
+        </div>
+      </div>
+      <div class="avatar card">
+        <div class="frame">
+          <div class="frame-inner" id="avatarSlot">ضع صورتك هنا (300×300)</div>
+        </div>
+      </div>
+    </div><section id="about" class="section">
+  <div class="grid cols-2">
+    <div class="card pad">
+      <h2>من أنا</h2>
+      <p id="aboutText" class="muted">أنا شخص شغوف بالتعلّم وصناعة أشياء جميلة على الويب. هذا قالب سريع لموقعي الشخصي—yours naffoula.</p>
+      <ul class="list muted" id="facts">
+        <li>📍 <span id="location">تونس</span></li>
+        <li>🎯 مجالي المفضل: <span id="focus"> البرمجه و تطوير واجهات المستخدم</span></li>
+        <li>📚 أتعلم الآن: <span id="learning">coding: Python</span></li>
+      </ul>
+    </div>
+    <div class="card pad">
+      <h2>روابط</h2>
+      <div class="list">
+        <a class="chip" id="githubLink" target="_blank" rel="noopener">GitHub</a>
+        <a class="chip" id="linkedinLink" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" id="https://www.instagram.com/j7v_qs?igsh=MXhxZGJjdzVyMTEwbw==" target="_blank" rel="noopener">Instagram</a>
+        <a class="chip" id="tiktokLink" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <div class="card pad">
+    <h2>مهارات</h2>
+    <div class="grid cols-3" id="skillsGrid"></div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <h2>أعمال مختارة</h2>
+  <div class="grid cols-3" id="projectsGrid"></div>
+</section>
+
+<section id="contact" class="section">
+  <div class="grid cols-2">
+    <div class="card pad">
+      <h2>تواصل معي</h2>
+      <p class="muted">أرسل رسالة سريعة—سأردّ عليك في أقرب وقت.</p>
+      <form id="contactForm" class="list" action="" method="GET">
+        <input class="chip" type="text" name="name" placeholder="الاسم" required />
+        <input class="chip" type="email" name="email" placeholder="البريد الإلكتروني" required />
+        <textarea class="chip" name="message" rows="4" placeholder="رسالتك" required></textarea>
+        <button class="btn btn-primary" type="submit">إرسال</button>
+      </form>
+    </div>
+    <div class="card pad">
+      <h2>معلومات الاتصال</h2>
+      <ul class="list muted">
+        <li>📧 <a id="emailText"></a></li>
+        <li>📱 <a id="phoneText"></a></li>
+        <li>📍 <span id="locationText"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> <span id="footerName">اسمك هنا</span> — كل الحقوق محفوظة
+</footer>
+
+  </main>  <script>
+    // ——— إعداد سريع لتخصيص الموقع ———
+    const CONFIG = {
+      name_ar: "انفال",
+      name_en: "Anfel",
+      role_ar: "طالب/ـة ومهتم/ة بالتكنولوجيا",
+      role_en: "Student & Tech Enthusiast",
+      email: "zaghdoudianfel0@gmail.com",
+      phone: "+216 20840038",
+      location_ar: "تونس",
+      location_en: "Tunisia",
+      cv_url: "#",
+      whatsapp: "21620840038", // بدون +
+      socials: {
+        github: "none",
+        linkedin: "none",
+        instagram: "https://www.instagram.com/j7v_qs?igsh=MXhxZGJjdzVyMTEwbw==",
+        tiktok: "none"
+      },
+      skills: [
+        "HTML",Python", "React", "Photoshop"
+      ],
+      projects: [
+        { title: "ويب تعريف عن نفسي ", desc: "تصميم بسيط ومتجاوب.", url: "#" },
+      ]
+    };
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+
+    // تعبئة البيانات
+    function fill(){
+      const isArabic = document.documentElement.lang === 'ar';
+      const name = isArabic ? CONFIG.name_ar : CONFIG.name_en;
+      const role = isArabic ? CONFIG.role_ar : CONFIG.role_en;
+      const location = isArabic ? CONFIG.location_ar : CONFIG.location_en;
+
+      $('#site-name').textContent = name;
+      $('#footerName').textContent = name;
+      $('#site-role').textContent = role;
+      $('#brand-text').textContent = name.split(' ')[0] || 'موقعي الشخصي';
+      $('#location').textContent = location;
+      $('#locationText').textContent = location;
+
+      // روابط سريعة
+      const emailHref = `mailto:${CONFIG.email}`;
+      const phoneHref = `tel:${CONFIG.phone.replace(/\s+/g,'')}`;
+      const waHref = `https://wa.me/${CONFIG.whatsapp}`;
+      $('#cvLink').href = CONFIG.cv_url || '#';
+      $('#whatsappLink').href = waHref;
+      $('#emailLink').href = emailHref;
+      $('zaghdoudianfel0').textContent = CONFIG.email; $('zaghdoudianfel0@gmail.com').href = emailHref;
+      $('20840038').textContent = CONFIG.phone; $('21620840038').href = phoneHref;
+
+      // مهارات
+      const skillsGrid = $('#skillsGrid');
+      skillsGrid.innerHTML = '';
+      CONFIG.skills.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'card pad';
+        div.innerHTML = `<strong>${s}</strong><div class="muted">مستوى: جاري التحسين</div>`;
+        skillsGrid.appendChild(div);
+      });
+
+      // مشاريع
+      const projectsGrid = $('#projectsGrid');
+      projectsGrid.innerHTML = '';
+      CONFIG.projects.forEach(p => {
+        const card = document.createElement('a');
+        card.href = p.url || '#';
+        card.target = '_blank';
+        card.rel = 'noopener';
+        card.className = 'card pad';
+        card.innerHTML = `<strong>${p.title}</strong><div class="muted" style="margin-top:6px">${p.desc}</div>`;
+        projectsGrid.appendChild(card);
+      });
+
+      // حقائق صغيرة
+      $('#facts').innerHTML = `
+        <li>📍 <span>${location}</span></li>
+        <li>🎯 مجالي المفضل: <span id="focus">تطوير واجهات المستخدم</span></li>
+        <li>📚 أتعلم الآن: <span id="learning">React, Python</span></li>`;
+
+      $('#year').textContent = new Date().getFullYear();
+    }
+
+    // تبديل الوضع
+    $('#modeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+    });
+
+    // تبديل اللغة والاتجاه
+    $('#langToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      const ar = html.lang === 'ar';
+      html.lang = ar ? 'en' : 'ar';
+      html.dir = ar ? 'ltr' : 'rtl';
+      // استبدال النصوص الثابتة البسيطة
+      $$('#about h2')[0].textContent = ar ? 'About' : 'من أنا';
+      $$('#skills h2')[0].textContent = ar ? 'Skills' : 'مهارات';
+      $$('#projects h2')[0].textContent = ar ? 'Projects' : 'أعمال مختارة';
+      $$('#contact h2')[0].textContent = ar ? 'Contact' : 'تواصل معي';
+      $('#aboutText').textContent = ar ?
+        'I love learning and building beautiful things for the web. Edit this template in seconds with your info.' :
+        'أنا شخص شغوف بالتعلّم وصناعة أشياء جميلة على الويب. هذا قالب سريع لموقعي الشخصي—يمكنك تعديله في ثوانٍ ليحمل اسمك ومعلوماتك.';
+      $('#cvLink').textContent = ar ? 'Download CV' : 'تحميل السيرة الذاتية';
+      $('').textContent = ar ? 'WhatsApp' : 'واتساب';
+      $('zaghdoudianfel0@gmail.com').textContent = ar ? 'Email' : 'إيميل';
+      // روابط رأس الصفحة
+      const nav = document.querySelectorAll('header nav a');
+      const labelsAr = ['من أنا','مهارات','الأعمال','تواصل'];
+      const labelsEn = ['About','Skills','Projects','Contact'];
+      nav.forEach((a,i)=> a.textContent = ar ? labelsEn[i] : labelsAr[i]);
+      fill();
+    });
+
+    // إرسال الفورم عبر البريد
+    $('#contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = encodeURIComponent(data.get('name'));
+      const email = encodeURIComponent(data.get('email'));
+      const message = encodeURIComponent(data.get('message'));
+      const subject = `[موقع] رسالة من ${decodeURIComponent(name)}`;
+      const body = `الاسم: ${decodeURIComponent(name)}%0Aالبريد: ${decodeURIComponent(email)}%0A%0A${decodeURIComponent(message)}`;
+      window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+    });
+
+    // بدء
+    fill();
+  </script></body>
+</html>
